@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jessie Qin · Freelance Social Media & Canva Design</title>
+<meta name="description" content="Social posts, menus, flyers and Canva templates for small businesses in Metro Vancouver. Send an inquiry for a free quote.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --lavender:#b8a9d9;--lavender-light:#e8e0f5;--lavender-soft:#f3effe;--lavender-deep:#7c6aad;--lavender-muted:#d4c8ed;
+  --charcoal:#2a2530;--warm-grey:#6b6475;--off-white:#faf9fc;--white:#fff;
+  --serif:'Cormorant Garamond',serif;--sans:'DM Sans',sans-serif
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:var(--sans);background:var(--off-white);color:var(--charcoal);overflow-x:hidden;line-height:1.6}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto}
+
+/* NAV (matches portfolio) */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;justify-content:space-between;align-items:center;padding:22px 60px;background:rgba(250,249,252,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--lavender-muted)}
+.nav-logo{font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--lavender-deep);letter-spacing:.02em;text-decoration:none}
+.nav-links{display:flex;gap:36px;list-style:none;align-items:center}
+.nav-links a{text-decoration:none;font-size:.85rem;font-weight:500;color:var(--warm-grey);letter-spacing:.06em;text-transform:uppercase;transition:color .2s}
+.nav-links a:hover,.nav-links a.active{color:var(--lavender-deep)}
+
+/* TYPE */
+h1,h2,h3{font-family:var(--serif);font-weight:300;line-height:1.15;color:var(--charcoal)}
+h1{font-size:clamp(3rem,5.6vw,5rem);line-height:1.05}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+h3{font-weight:600}
+h1 em,h2 em{font-style:italic;color:var(--lavender-deep)}
+.kicker{font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--lavender-deep);margin-bottom:12px}
+.lead{font-size:1.02rem;line-height:1.8;color:var(--warm-grey);max-width:560px}
+section{padding:100px 60px}
+
+/* BUTTONS (match portfolio) */
+.btn{display:inline-block;padding:14px 32px;background:var(--lavender-deep);color:#fff;border:1.5px solid var(--lavender-deep);border-radius:2px;font-family:var(--sans);font-size:.85rem;font-weight:500;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s,color .2s}
+.btn:hover{background:var(--lavender);border-color:var(--lavender);transform:translateY(-2px)}
+.btn:disabled{opacity:.6;cursor:wait;transform:none}
+.btn.ghost{background:transparent;color:var(--lavender-deep);margin-left:12px}
+.btn.ghost:hover{background:var(--lavender-soft);border-color:var(--lavender-deep)}
+
+/* HERO */
+.hero{min-height:88vh;display:flex;align-items:center;padding:140px 60px 80px;position:relative;overflow:hidden}
+.hero:before{content:'';position:absolute;top:-200px;right:-200px;width:700px;height:700px;background:radial-gradient(circle,var(--lavender-light) 0%,transparent 70%);pointer-events:none}
+.hero .wrap{position:relative;width:100%}
+.eyebrow{font-size:.8rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--lavender-deep);margin-bottom:20px}
+.hero .lead{margin:26px 0 40px;max-width:540px}
+.hero h1,.hero .eyebrow,.hero .lead,.hero .ctas{opacity:0;animation:fadeUp .7s ease forwards}
+.hero h1{animation-delay:.15s}.hero .lead{animation-delay:.3s}.hero .ctas{animation-delay:.45s}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+
+/* STATS STRIP (match portfolio) */
+.stats-strip{background:var(--charcoal);padding:40px 60px;display:flex;justify-content:center;gap:80px;flex-wrap:wrap}
+.stat{text-align:center}
+.stat-num{font-family:var(--serif);font-size:2.2rem;font-weight:300;color:var(--lavender);display:block;line-height:1.2}
+.stat-label{font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:4px}
+
+/* APPROACH */
+#approach{background:var(--lavender-soft)}
+.three{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;margin-top:48px}
+.three>div{background:#fff;padding:32px;border-radius:4px;border-left:3px solid var(--lavender-deep)}
+.three h3{font-size:1.3rem;margin-bottom:10px}
+.three p{color:var(--warm-grey);font-size:.92rem;line-height:1.75}
+.num{font-size:.72rem;font-weight:500;letter-spacing:.12em;color:var(--lavender-deep);margin-bottom:10px}
+
+/* SERVICES */
+#services{background:var(--white)}
+.svc-list{margin-top:48px}
+.svc{display:grid;grid-template-columns:80px 260px 1fr;gap:40px;padding:32px 0;border-bottom:1px solid var(--lavender-muted);align-items:baseline}
+.svc:first-child{border-top:1px solid var(--lavender-muted)}
+.svc .n{font-size:.82rem;color:var(--lavender-deep);font-weight:500}
+.svc h3{font-size:1.4rem}
+.svc p{color:var(--warm-grey);font-size:.92rem;line-height:1.7}
+
+/* PRICING */
+#pricing{background:var(--lavender-soft)}
+.founding-banner{display:grid;grid-template-columns:auto 1fr;gap:28px;align-items:center;margin-top:40px;padding:24px 30px;background:#fff;border:1px solid var(--lavender-muted);border-radius:4px}
+.founding-banner .spots{font-family:var(--serif);font-size:3rem;font-weight:300;line-height:1;color:var(--lavender-deep);text-align:center}
+.founding-banner .spots small{display:block;font-family:var(--sans);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--warm-grey);margin-top:6px}
+.founding-banner b{display:block;font-family:var(--serif);font-size:1.3rem;font-weight:600;margin-bottom:2px}
+.founding-banner p{color:var(--warm-grey);font-size:.92rem}
+.plans{display:grid;grid-template-columns:repeat(2,1fr);gap:24px;margin-top:24px}
+.plan{background:#fff;border-radius:4px;overflow:hidden;box-shadow:0 4px 24px rgba(124,106,173,.08);padding:36px;display:flex;flex-direction:column;position:relative;transition:transform .3s,box-shadow .3s}
+.plan:before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--lavender-deep),var(--lavender))}
+.plan:hover{transform:translateY(-6px);box-shadow:0 16px 48px rgba(124,106,173,.18)}
+.plan.feature{background:var(--charcoal);color:#fff}
+.plan.feature h3{color:#fff}
+.plan h3{font-size:1.7rem}
+.plan .desc{font-size:.9rem;color:var(--warm-grey);margin-top:2px}
+.plan.feature .desc,.plan.feature li{color:rgba(255,255,255,.65)}
+.tagline{display:inline-block;margin-top:18px;font-size:.72rem;font-weight:500;letter-spacing:.12em;text-transform:uppercase;color:var(--lavender-deep)}
+.plan.feature .tagline{color:var(--lavender)}
+.price{font-family:var(--serif);font-size:3.2rem;font-weight:300;line-height:1.1;margin:4px 0 22px;padding-bottom:22px;border-bottom:1px solid var(--lavender-muted)}
+.plan.feature .price{border-color:rgba(255,255,255,.15);color:var(--lavender)}
+.price small{font-family:var(--sans);font-size:.9rem;color:var(--warm-grey)}
+.plan.feature .price small{color:rgba(255,255,255,.55)}
+.was{font-family:var(--sans);font-size:1rem;color:var(--warm-grey);text-decoration:line-through;margin-left:10px;opacity:.8}
+.plan.feature .was{color:rgba(255,255,255,.45)}
+.plan ul{list-style:none;flex:1;display:flex;flex-direction:column;gap:8px}
+.plan li{font-size:.92rem;color:var(--warm-grey);padding-left:16px;position:relative;line-height:1.6}
+.plan li:before{content:'';position:absolute;left:0;top:11px;width:6px;height:1px;background:var(--lavender-deep)}
+.plan.feature li:before{background:var(--lavender)}
+.plan .pick{margin-top:30px;text-align:center}
+.plan:not(.feature) .pick{background:transparent;color:var(--lavender-deep)}
+.plan:not(.feature) .pick:hover{background:var(--lavender-soft);color:var(--lavender-deep);border-color:var(--lavender-deep)}
+.fine{font-size:.82rem;color:var(--warm-grey);margin-top:20px}
+
+/* PROCESS */
+#process{background:var(--white)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);margin-top:48px;border-top:1px solid var(--lavender-muted)}
+.steps>div{padding:28px 28px 0 0;position:relative}
+.steps>div:before{content:'';position:absolute;top:-5px;left:0;width:9px;height:9px;border-radius:50%;background:var(--lavender-deep)}
+.steps h3{font-size:1.3rem;margin:4px 0 8px}
+.steps p{font-size:.9rem;color:var(--warm-grey);line-height:1.7}
+
+/* INQUIRY */
+.inquiry{background:var(--lavender-soft)}
+.inquiry .grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px;align-items:start}
+.inquiry aside{position:sticky;top:110px}
+.inquiry aside ul{list-style:none;margin-top:36px}
+.inquiry aside li{padding:16px 0;border-bottom:1px solid var(--lavender-muted);color:var(--warm-grey);font-size:.9rem}
+.inquiry aside li:first-child{border-top:1px solid var(--lavender-muted)}
+.inquiry aside li b{display:block;font-family:var(--serif);font-size:1.15rem;font-weight:600;color:var(--charcoal);margin-bottom:2px}
+.inquiry aside li a{color:var(--lavender-deep);font-weight:500;text-decoration:none;border-bottom:1px solid var(--lavender-muted)}
+form{background:#fff;padding:40px;border-radius:4px;box-shadow:0 4px 24px rgba(124,106,173,.08);position:relative}
+form:before{content:'';position:absolute;left:0;right:0;top:0;height:5px;background:linear-gradient(90deg,var(--lavender-deep),var(--lavender));border-radius:4px 4px 0 0}
+fieldset{border:0;margin-bottom:32px}
+legend{font-size:.78rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--lavender-deep);margin-bottom:20px;padding-bottom:10px;border-bottom:1px solid var(--lavender-muted);width:100%}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.field{margin-bottom:20px}
+label.l{display:block;font-weight:500;font-size:.88rem;margin-bottom:8px}
+label.l .opt{color:var(--warm-grey);font-weight:400}
+input[type=text],input[type=email],input[type=tel],input[type=date],select,textarea{width:100%;font:inherit;font-size:.95rem;padding:12px 14px;border:1px solid var(--lavender-muted);border-radius:2px;background:var(--off-white);color:var(--charcoal);transition:border-color .2s,box-shadow .2s,background .2s;appearance:none}
+select{background-image:linear-gradient(45deg,transparent 50%,var(--warm-grey) 50%),linear-gradient(135deg,var(--warm-grey) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:36px}
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--lavender-deep);background:#fff;box-shadow:0 0 0 3px rgba(124,106,173,.15)}
+textarea{min-height:140px;resize:vertical}
+.chips{display:flex;flex-wrap:wrap;gap:10px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips span{display:inline-block;padding:7px 16px;background:#fff;border:1px solid var(--lavender-muted);border-radius:2px;font-size:.82rem;font-weight:500;color:var(--warm-grey);transition:all .2s;user-select:none}
+.chips span:hover{border-color:var(--lavender-deep);color:var(--lavender-deep)}
+.chips input:checked+span{background:var(--lavender-deep);border-color:var(--lavender-deep);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--lavender-deep);outline-offset:2px}
+.err{color:#A3304A;font-size:.8rem;margin-top:6px;display:none}
+.field.bad .err{display:block}
+.field.bad input,.field.bad textarea{border-color:#A3304A}
+.hp{position:absolute;left:-9999px}
+.submit-row{display:flex;align-items:center;gap:18px;flex-wrap:wrap}
+.submit-row small{color:var(--warm-grey);font-size:.82rem}
+.thanks{display:none;background:#fff;padding:64px 40px;border-radius:4px;text-align:center;box-shadow:0 4px 24px rgba(124,106,173,.08)}
+.thanks .ok{width:56px;height:56px;border-radius:50%;background:var(--lavender-soft);display:flex;align-items:center;justify-content:center;margin:0 auto 22px}
+.thanks h3{font-size:2.2rem;font-weight:300;margin-bottom:10px}
+.thanks p{color:var(--warm-grey)}
+
+/* FAQ */
+#faq{background:var(--white)}
+.faq-grid{display:grid;grid-template-columns:.85fr 1.15fr;gap:64px}
+details{border-bottom:1px solid var(--lavender-muted);padding:22px 0}
+details:first-child{border-top:1px solid var(--lavender-muted)}
+summary{cursor:pointer;font-family:var(--serif);font-size:1.3rem;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";color:var(--lavender-deep);font-family:var(--sans);font-size:1.4rem;font-weight:300;line-height:1}
+details[open] summary:after{content:"–"}
+details p{color:var(--warm-grey);margin-top:10px;font-size:.92rem;line-height:1.75;max-width:560px}
+
+/* FOOTER (matches portfolio contact strip) */
+footer{background:var(--charcoal);color:rgba(255,255,255,.55);font-size:.82rem;padding:36px 60px;letter-spacing:.02em}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+footer a{color:var(--lavender);text-decoration:none}
+footer a:hover{color:#fff}
+
+@media(max-width:900px){
+  nav{padding:18px 24px}
+  .nav-links a:not(.back):not(.cta){display:none}
+  .nav-links{gap:18px}
+  section,.hero{padding-left:24px;padding-right:24px}
+  section{padding-top:70px;padding-bottom:70px}
+  .hero{min-height:auto;padding-top:120px}
+  .stats-strip{gap:32px;padding:36px 24px}
+  .three,.plans,.inquiry .grid,.faq-grid{grid-template-columns:1fr;gap:28px}
+  .svc{grid-template-columns:48px 1fr;gap:16px}.svc p{grid-column:2}
+  .steps{grid-template-columns:1fr 1fr;row-gap:36px}
+  .inquiry aside{position:static}
+  footer{padding:30px 24px}
+}
+@media(max-width:560px){
+  .steps,.row{grid-template-columns:1fr}
+  .btn.ghost{margin:12px 0 0}
+  form{padding:26px 20px}
+  .founding-banner{grid-template-columns:1fr;gap:10px}.founding-banner .spots{text-align:left}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-logo" href="../">Jessie Qin</a>
+  <ul class="nav-links">
+    <li><a class="back" href="../">Portfolio</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#pricing">Pricing</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a class="cta active" href="#inquiry">Get a Quote</a></li>
+  </ul>
+</nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <p class="eyebrow">Work With Me · Social Media &amp; Canva Design</p>
+  <h1>Design for local businesses<br>that <em>deserve to be noticed.</em></h1>
+  <p class="lead">On-brand social posts, menus, flyers and Canva templates for cafés, pet businesses, studios and local shops in Metro Vancouver, with the copy written by a marketer who knows what makes people act.</p>
+  <div class="ctas"><a class="btn" href="#inquiry">Start an Inquiry</a><a class="btn ghost" href="#pricing">View Pricing</a></div>
+</div></header>
+
+<div class="stats-strip">
+  <div class="stat"><span class="stat-num">Free intro call</span><div class="stat-label">15 minutes to talk goals</div></div>
+  <div class="stat"><span class="stat-num">2-day replies</span><div class="stat-label">Ideas &amp; a quote, fast</div></div>
+  <div class="stat"><span class="stat-num">Yours to edit</span><div class="stat-label">Every design in Canva</div></div>
+</div>
+
+<section id="approach"><div class="wrap">
+  <div class="kicker">Why Work With Me</div>
+  <h2>Design <em>and</em> the words that sell it.</h2>
+  <div class="three">
+    <div><div class="num">01</div><h3>Marketing-led design</h3><p>My background is in digital and customer marketing: campaigns, email and social content built to get people to click, book and buy. Every design comes with copy that works just as hard.</p></div>
+    <div><div class="num">02</div><h3>Built in Canva, so you can edit it</h3><p>You can update a price, swap a photo or reuse a template yourself. No designer needed for small changes.</p></div>
+    <div><div class="num">03</div><h3>Local and easy to work with</h3><p>Clear pricing, quick replies and no jargon. I'm based in Metro Vancouver and happy to meet for coffee.</p></div>
+  </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+  <div class="kicker">Services</div>
+  <h2>What I can make for you</h2>
+  <div class="svc-list">
+    <div class="svc"><span class="n">01</span><h3>Social media posts</h3><p>Feed posts, carousels and stories for Instagram and Facebook: promos, events, launches and hiring.</p></div>
+    <div class="svc"><span class="n">02</span><h3>Ongoing social support</h3><p>Regular posts, captions and quick updates as you need them, billed hourly with no long-term commitment.</p></div>
+    <div class="svc"><span class="n">03</span><h3>Menus &amp; price lists</h3><p>In-store and digital menus, service lists and seasonal specials that are easy to read and update.</p></div>
+    <div class="svc"><span class="n">04</span><h3>Flyers &amp; posters</h3><p>Event, opening and promo pieces, print-ready plus a version sized for social.</p></div>
+    <div class="svc"><span class="n">05</span><h3>Canva template kits</h3><p>A set of branded templates you can reuse indefinitely: swap the text and photos and post.</p></div>
+    <div class="svc"><span class="n">06</span><h3>Captions &amp; copy</h3><p>Captions, promo copy and short blurbs written in your brand's voice.</p></div>
+  </div>
+</div></section>
+
+<section id="pricing"><div class="wrap">
+  <div class="kicker">Pricing</div>
+  <h2>Simple pricing, <em>no surprises.</em></h2>
+  <p class="lead">All prices in CAD. Every project includes one round of revisions and the editable Canva file.</p>
+  <div class="founding-banner">
+    <div class="spots">5<small>spots</small></div>
+    <div><b>Founding client rates</b><p>Reduced rates for my first 5 clients, in exchange for a testimonial and permission to feature the work.</p></div>
+    
+  </div>
+  <div class="plans">
+    <div class="plan">
+      <h3>By project</h3>
+      <p class="desc">A clear, fixed quote before I start.</p>
+      <span class="tagline">Founding rate</span><div class="price"><small>from&nbsp;</small>$50<span class="was">$75</span></div>
+      <ul>
+        <li>Social posts &amp; stories</li>
+        <li>Flyers &amp; posters</li>
+        <li>Menus &amp; price lists</li>
+        <li>Canva template kits</li>
+        <li>One round of revisions + editable Canva file</li>
+      </ul>
+      <a class="btn pick" href="#inquiry" data-package="Project-based">Get a project quote</a>
+    </div>
+    <div class="plan feature">
+      <h3>Hourly</h3>
+      <p class="desc">For ongoing support and custom work.</p>
+      <span class="tagline">Founding rate</span><div class="price">$30 <small>/ hour</small><span class="was">$45</span></div>
+      <ul>
+        <li>Regular social posts &amp; captions</li>
+        <li>Updates to existing designs</li>
+        <li>Custom or mixed requests</li>
+        <li>Time estimate shared up front</li>
+        <li>No minimums, no long-term commitment</li>
+      </ul>
+      <a class="btn pick" href="#inquiry" data-package="Hourly">Book hourly work</a>
+    </div>
+  </div>
+  <p class="fine">Printing, paid ads and stock photo licences aren't included.</p>
+</div></section>
+
+<section id="process"><div class="wrap">
+  <div class="kicker">How it works</div>
+  <h2>From hello to posted in four steps</h2>
+  <div class="steps">
+    <div><div class="num">01</div><h3>Send an inquiry</h3><p>Fill out the short form below. It takes about 2 minutes.</p></div>
+    <div><div class="num">02</div><h3>Quick chat</h3><p>A free 15-minute call or coffee to learn about your business and goals.</p></div>
+    <div><div class="num">03</div><h3>I design</h3><p>First drafts within about a week, plus one round of edits.</p></div>
+    <div><div class="num">04</div><h3>You shine</h3><p>Final files delivered in Canva, ready to post or print.</p></div>
+  </div>
+</div></section>
+
+<section class="inquiry" id="inquiry"><div class="wrap grid">
+  <aside>
+    <div class="kicker">Project inquiry</div>
+    <h2>Let's make your business <em>look as good as it is.</em></h2>
+    <p class="lead" style="font-size:17px">Tell me a little about what you need. I'll reply within 2 business days with ideas and a quote. No commitment.</p>
+    <ul>
+      <li><b>Not sure what you need?</b>Pick "Not sure yet" and we'll figure it out together.</li>
+      <li><b>On a budget?</b>Mention it. I'm happy to suggest a smaller starting point.</li>
+      <li><b>Rather email?</b><a href="#" id="mailLink">Email me directly →</a></li>
+    </ul>
+  </aside>
+
+  <div>
+  <form id="inqForm" novalidate>
+    <fieldset>
+      <legend>About you</legend>
+      <div class="row">
+        <div class="field"><label class="l" for="name">Your name</label><input type="text" id="name" name="name" autocomplete="name" required><div class="err">Please add your name.</div></div>
+        <div class="field"><label class="l" for="business">Business name</label><input type="text" id="business" name="business" autocomplete="organization" required><div class="err">Please add your business name.</div></div>
+      </div>
+      <div class="row">
+        <div class="field"><label class="l" for="email">Email</label><input type="email" id="email" name="email" autocomplete="email" required><div class="err">Please add a valid email.</div></div>
+        <div class="field"><label class="l" for="phone">Phone <span class="opt">(optional)</span></label><input type="tel" id="phone" name="phone" autocomplete="tel"></div>
+      </div>
+      <div class="field"><label class="l" for="link">Instagram or website <span class="opt">(optional)</span></label><input type="text" id="link" name="link" placeholder="@yourbusiness or yourbusiness.com"></div>
+      <div class="field" data-group="type"><label class="l">What type of business?</label>
+        <div class="chips" role="radiogroup">
+          <label><input type="radio" name="type" value="Café / restaurant"><span>Café / restaurant</span></label>
+          <label><input type="radio" name="type" value="Pet business"><span>Pet business</span></label>
+          <label><input type="radio" name="type" value="Fitness / wellness"><span>Fitness / wellness</span></label>
+          <label><input type="radio" name="type" value="Retail / boutique"><span>Retail / boutique</span></label>
+          <label><input type="radio" name="type" value="Salon / beauty"><span>Salon / beauty</span></label>
+          <label><input type="radio" name="type" value="Other"><span>Other</span></label>
+        </div><div class="err">Please pick one.</div>
+      </div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Your project</legend>
+      <div class="field" data-group="services"><label class="l">What do you need help with? <span class="opt">(pick any)</span></label>
+        <div class="chips">
+          <label><input type="checkbox" name="services" value="Ongoing social posts"><span>Ongoing social posts</span></label>
+          <label><input type="checkbox" name="services" value="One-off social post(s)"><span>One-off post(s)</span></label>
+          <label><input type="checkbox" name="services" value="Flyer / poster"><span>Flyer / poster</span></label>
+          <label><input type="checkbox" name="services" value="Menu / price list"><span>Menu / price list</span></label>
+          <label><input type="checkbox" name="services" value="Canva template kit"><span>Template kit</span></label>
+          <label><input type="checkbox" name="services" value="Captions / copy"><span>Captions / copy</span></label>
+          <label><input type="checkbox" name="services" value="Not sure yet"><span>Not sure yet</span></label>
+        </div><div class="err">Please pick at least one.</div>
+      </div>
+      <div class="field"><label class="l" for="package">Pricing you're interested in <span class="opt">(optional)</span></label>
+        <select id="package" name="package">
+          <option value="">Choose one…</option>
+          <option>Project-based</option>
+          <option>Hourly</option>
+          <option>Not sure, let's chat</option>
+        </select>
+      </div>
+      <div class="field"><label class="l" for="details">Tell me about the project</label><textarea id="details" name="details" placeholder="What's coming up for your business? Any ideas, examples you like, or goals?" required></textarea><div class="err">A sentence or two is plenty.</div></div>
+      <div class="row">
+        <div class="field"><label class="l" for="deadline">Needed by <span class="opt">(optional)</span></label><input type="date" id="deadline" name="deadline"></div>
+        <div class="field"><label class="l" for="budget">Budget <span class="opt">(optional)</span></label>
+          <select id="budget" name="budget"><option value="">Choose one…</option><option>Under $150</option><option>$150–$500</option><option>$500–$1,000</option><option>$1,000+</option><option>Not sure yet</option></select>
+        </div>
+      </div>
+      <div class="field" data-group="assets"><label class="l">Do you have a logo, brand colours or photos? <span class="opt">(optional)</span></label>
+        <div class="chips">
+          <label><input type="radio" name="assets" value="Yes, all of them"><span>Yes, all of them</span></label>
+          <label><input type="radio" name="assets" value="Some"><span>Some</span></label>
+          <label><input type="radio" name="assets" value="Not yet"><span>Not yet</span></label>
+        </div>
+      </div>
+      <div class="field"><label class="l" for="source">How did you hear about me? <span class="opt">(optional)</span></label><input type="text" id="source" name="source"></div>
+      <input type="text" name="website_hp" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+    </fieldset>
+
+    <div class="submit-row">
+      <button class="btn" type="submit" id="submitBtn">Send Inquiry</button>
+      <small>I'll reply within 2 business days.</small>
+    </div>
+  </form>
+
+  <div class="thanks" id="thanks" role="status" aria-live="polite">
+    <div class="ok"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#1F4E5F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+    <h3>Thank you, <span id="tyName">friend</span>.</h3>
+    <p>Your inquiry is in. I'll get back to you within 2 business days with ideas and a quote.</p>
+  </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="wrap faq-grid">
+  <div><div class="kicker">FAQ</div><h2>Common questions</h2></div>
+  <div><details><summary>Do I need to have Canva?</summary><p>No. A free Canva account lets you edit the files later, but I can also send you finished images and PDFs.</p></details>
+  <details><summary>Do you post for me?</summary><p>I can. Scheduling is billed at the hourly rate, or you can post the ready-made files yourself.</p></details>
+  <details><summary>What if I don't have good photos?</summary><p>We can use your phone photos, free stock images, or designs that rely on type and colour. I'll suggest what works best.</p></details>
+  <details><summary>Is there a contract?</summary><p>There's no long-term commitment. I'll send a simple written agreement before we start so we're both clear on scope and price.</p></details>
+  <details><summary>How do I pay?</summary><p>Projects are 50% up front and 50% on delivery. Hourly work is invoiced at the end of each month.</p></details></div>
+</div></section>
+
+<footer><div class="wrap">
+  <span>© <span id="yr"></span> Jessie Qin · Social media &amp; Canva design · Metro Vancouver</span>
+  <span><a href="../">← Back to portfolio</a></span>
+</div></footer>
+
+<script>
+/* =====================================================================
+   ✏️ JESS: SETUP (see SETUP.md, step 2)
+   1. Paste your Google Form "pre-filled link" between the quotes below.
+   2. Your email is set below (split in two so it never appears on the page).
+   Until a link is pasted, "Send inquiry" opens an email instead.
+   ===================================================================== */
+const GOOGLE_FORM_PREFILLED_LINK = "";
+const YOUR_EMAIL = ["swave.jessieq", "gmail.com"].join("@"); // split so bots scraping the page can't read it
+/* ===================================================================== */
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+const mailLink = document.getElementById('mailLink');
+mailLink.addEventListener('click', e => { e.preventDefault(); location.href = 'mailto:' + YOUR_EMAIL + '?subject=Design%20inquiry'; });
+
+// Package buttons pre-select the package in the form
+document.querySelectorAll('[data-package]').forEach(b => b.addEventListener('click', () => {
+  document.getElementById('package').value = b.dataset.package;
+}));
+
+// Parse the pre-filled link: each answer you typed (e.g. "name") tells us which entry ID it is
+function formConfig() {
+  if (!GOOGLE_FORM_PREFILLED_LINK) return null;
+  try {
+    const u = new URL(GOOGLE_FORM_PREFILLED_LINK);
+    const action = u.origin + u.pathname.replace(/\/viewform$/, '/formResponse');
+    const map = {};
+    u.searchParams.forEach((v, k) => { if (k.startsWith('entry.')) map[v.trim().toLowerCase()] = k; });
+    return { action, map };
+  } catch (e) { return null; }
+}
+
+const KEYS = ['name','business','email','phone','link','type','services','package','details','deadline','budget','assets','source'];
+const form = document.getElementById('inqForm');
+
+function collect() {
+  const fd = new FormData(form), out = {};
+  KEYS.forEach(k => { out[k] = fd.getAll(k).join(', ').trim(); });
+  return out;
+}
+
+function validate(d) {
+  let ok = true;
+  const mark = (sel, bad) => { const f = form.querySelector(sel).closest('.field'); f.classList.toggle('bad', bad); if (bad) ok = false; };
+  mark('#name', !d.name);
+  mark('#business', !d.business);
+  mark('#email', !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(d.email));
+  mark('#details', !d.details);
+  const t = form.querySelector('[data-group="type"]'); t.classList.toggle('bad', !d.type); if (!d.type) ok = false;
+  const s = form.querySelector('[data-group="services"]'); s.classList.toggle('bad', !d.services); if (!d.services) ok = false;
+  if (!ok) form.querySelector('.field.bad').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return ok;
+}
+form.addEventListener('input', e => { const f = e.target.closest('.field'); if (f) f.classList.remove('bad'); });
+
+function showThanks(name) {
+  document.getElementById('tyName').textContent = name.split(' ')[0] || 'friend';
+  form.style.display = 'none';
+  const t = document.getElementById('thanks'); t.style.display = 'block';
+  t.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function emailFallback(d) {
+  const body = KEYS.filter(k => d[k]).map(k => k[0].toUpperCase() + k.slice(1) + ': ' + d[k]).join('\n');
+  location.href = 'mailto:' + YOUR_EMAIL + '?subject=' + encodeURIComponent('Design inquiry: ' + d.business) + '&body=' + encodeURIComponent(body);
+}
+
+form.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (form.website_hp.value) return;            // spam bot filled the hidden field
+  const d = collect();
+  if (!validate(d)) return;
+  const cfg = formConfig();
+  if (!cfg) { emailFallback(d); return; }
+  const btn = document.getElementById('submitBtn'); btn.disabled = true; btn.textContent = 'Sending…';
+  const body = new URLSearchParams();
+  KEYS.forEach(k => { if (cfg.map[k] && d[k]) body.append(cfg.map[k], d[k]); });
+  try {
+    await fetch(cfg.action, { method: 'POST', mode: 'no-cors', body });
+    showThanks(d.name);
+  } catch (err) {
+    btn.disabled = false; btn.textContent = 'Send Inquiry';
+    emailFallback(d);
+  }
+});
+</script>
+</body>
+</html>
